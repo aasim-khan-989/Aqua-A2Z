@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
 import { site } from "../data/site";
 import { useLanguage } from "./LanguageProvider";
