@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Building2, Droplets, Filter, Settings2, ShieldCheck, Store, Truck, Wrench, Bottle } from "lucide-react";
+import { ArrowRight, Building2, Droplets, Filter, Settings2, ShieldCheck, Store, Truck, Wrench, Package } from "lucide-react";
 import CTA from "../components/CTA";
 import { categories, locations } from "../data/site";
 import { useLanguage } from "../components/LanguageProvider";
 
 const icons: Record<string, React.ReactNode> = {
-  Droplets:<Droplets/>, Building2:<Building2/>, Settings2:<Settings2/>, Filter:<Filter/>, Bottle:<Bottle/>
+  Droplets:<Droplets/>, Building2:<Building2/>, Settings2:<Settings2/>, Filter:<Filter/>, Package:<Package/>
 };
 
 export default function Home() {
