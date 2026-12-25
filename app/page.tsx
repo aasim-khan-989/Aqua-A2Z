@@ -1,10 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { ArrowRight, Building2, Droplets, Filter, Settings2, ShieldCheck, Store, Truck, Wrench, Package } from "lucide-react";
 import CTA from "../components/CTA";
 import { categories, locations } from "../data/site";
 import { useLanguage } from "../components/LanguageProvider";
+
+const heroSlides = [
+  { src: "/images/hero-service.jpg", alt: "Aqua A2Z technician servicing an RO water purifier" },
+  { src: "/images/hero-showroom.jpg", alt: "Aqua A2Z showroom with RO water purifiers, filters and spares" },
+];
 
 const icons: Record<string, React.ReactNode> = {
   Droplets:<Droplets/>, Building2:<Building2/>, Settings2:<Settings2/>, Filter:<Filter/>, Package:<Package/>
@@ -12,6 +18,13 @@ const icons: Record<string, React.ReactNode> = {
 
 export default function Home() {
   const {t} = useLanguage();
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setSlide(s => (s + 1) % heroSlides.length), 4500);
+    return () => window.clearInterval(id);
+  }, []);
+
   return <>
     <section className="hero">
       <div className="container heroGrid">
@@ -25,8 +38,16 @@ export default function Home() {
           </div>
         </div>
         <div className="heroVisual" aria-label="Aqua A2Z RO water purifiers, filters and spares">
-          <div className="heroImageCard">
-            <img src="/images/aqua-a2z-banner.png" alt="Aqua A2Z RO water purifiers, PP filters, spares and water jars" />
+          <div className="heroImageCard heroSlider">
+            {heroSlides.map((s, i) => (
+              <img key={s.src} src={s.src} alt={s.alt} className={i === slide ? "slide active" : "slide"} />
+            ))}
+            <div className="slideDots" role="tablist" aria-label="Hero images">
+              {heroSlides.map((s, i) => (
+                <button key={s.src} role="tab" aria-selected={i === slide} aria-label={`Show image ${i + 1}`}
+                  className={i === slide ? "dot active" : "dot"} onClick={() => setSlide(i)} />
+              ))}
+            </div>
           </div>
           <div className="bubble b1">RO PARTS + SERVICE</div>
           <div className="bubble b2">AURANGABAD • MARATHWADA</div>
