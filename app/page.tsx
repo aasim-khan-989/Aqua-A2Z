@@ -24,9 +24,10 @@ export default function Home() {
             <Link className="btn secondary" href="/services"><Wrench size={17}/> {t("service")}</Link>
           </div>
         </div>
-        <div className="heroVisual" aria-label="RO water purifier illustration">
-          <div className="waterCard"></div>
-          <div className="filterUnit"><div className="filterTop"></div><div className="filterBody"></div><div className="filterFoot"></div></div>
+        <div className="heroVisual" aria-label="Aqua A2Z RO water purifiers, filters and spares">
+          <div className="heroImageCard">
+            <img src="/images/aqua-a2z-banner.png" alt="Aqua A2Z RO water purifiers, PP filters, spares and water jars" />
+          </div>
           <div className="bubble b1">RO PARTS + SERVICE</div>
           <div className="bubble b2">AURANGABAD • MARATHWADA</div>
           <div className="bubble b3">WATER SOLUTIONS</div>
