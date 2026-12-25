@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import ScrollReveal from "../components/ScrollReveal";
 import { LanguageProvider } from "../components/LanguageProvider";
 import { site } from "../data/site";
 
@@ -54,6 +55,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <head><script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}} /></head>
     <body>
       <LanguageProvider>
+        <ScrollReveal/>
         <Header/>
         <main>{children}</main>
         <Footer/>

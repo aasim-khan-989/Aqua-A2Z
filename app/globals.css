@@ -23,3 +23,62 @@ a{text-decoration:none;color:inherit}.container{width:min(1160px,calc(100% - 40p
 .locationList{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.locationItem{border:1px solid var(--line);background:#fff;padding:18px;border-radius:16px;font-weight:700}
 @media(max-width:900px){.navLinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:20px;flex-direction:column;align-items:stretch}.navLinks.show{display:flex}.navCta{text-align:center}.mobileMenu{display:block}.heroGrid,.split,.contactGrid{grid-template-columns:1fr}.heroVisual{min-height:390px}.cardGrid{grid-template-columns:repeat(2,1fr)}.productGrid,.serviceGrid{grid-template-columns:1fr 1fr}.locationList{grid-template-columns:repeat(2,1fr)}.footerGrid{grid-template-columns:1fr 1fr}.ctaBox{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.container{width:min(100% - 28px,1160px)}.nav{height:68px}.hero{padding:55px 0}.hero h1{letter-spacing:-2.5px}.heroVisual{min-height:330px}.heroImageCard{inset:14px 0 0 16px;border-radius:28px}.cardGrid,.productGrid,.serviceGrid,.featureList,.footerGrid{grid-template-columns:1fr}.section{padding:65px 0}.locationList{grid-template-columns:1fr 1fr}.ctaBox{padding:30px 24px}.ctaBox h2{font-size:30px}.footerBottom{flex-direction:column;gap:8px}.b1{left:-5px}.b2{right:-5px}}
+/* ===== Animations & micro-interactions ===== */
+@keyframes heroUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes heroImg{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.hero .eyebrow{animation:heroUp .65s ease both}
+.hero h1{animation:heroUp .7s .08s ease both}
+.hero p{animation:heroUp .7s .18s ease both}
+.hero .actions{animation:heroUp .7s .28s ease both}
+.heroImageCard{animation:heroImg .85s .2s cubic-bezier(.16,1,.3,1) both,floatCard 7s 1.5s ease-in-out infinite}
+.bubble{animation:heroUp .6s ease both}
+.b1{animation:heroUp .6s .45s ease both,bob 5.5s 1.6s ease-in-out infinite}
+.b2{animation:heroUp .6s .62s ease both,bob 6.5s 2.1s ease-in-out infinite}
+.b3{animation:heroUp .6s .35s ease both,bob 6s 1.3s ease-in-out infinite}
+
+/* scroll reveal (driven by ScrollReveal component) */
+.sr{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.sr-in{opacity:1;transform:translateY(0)}
+
+/* buttons */
+.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease,color .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(6,65,83,.14)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn.primary:hover:after{left:130%}
+.circleBtn{transition:transform .2s ease,box-shadow .2s ease}
+.circleBtn:hover{transform:translate(2px,-2px);box-shadow:0 8px 20px rgba(32,185,210,.35)}
+
+/* nav */
+.navLinks a:not(.navCta){position:relative}
+.navLinks a:not(.navCta):after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:100%;background:var(--blue);border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .25s ease}
+.navLinks a:not(.navCta):hover:after{transform:scaleX(1);transform-origin:left}
+.logoMark{transition:transform .3s ease}
+.logo:hover .logoMark{transform:translateY(-2px) rotate(-6deg)}
+.navCta{transition:transform .18s ease,box-shadow .18s ease}
+.navCta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(6,65,83,.2)}
+
+/* cards & tiles */
+.icon{transition:transform .25s ease}
+.card .arrow,.serviceCard .arrow{transition:transform .25s ease}
+.card:hover .icon{transform:scale(1.1) rotate(-4deg)}
+.card:hover .arrow,.serviceCard:hover .arrow{transform:translateX(5px)}
+.card:hover{border-color:#bfe2ec}
+.serviceCard,.productCard,.feature,.contactCard{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.serviceCard:hover,.productCard:hover,.feature:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(6,65,83,.08);border-color:#bfe2ec}
+.locationItem{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.locationItem:hover{transform:translateY(-3px);border-color:#bfe2ec;background:#f6fcfe}
+.areaTag{transition:transform .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+.areaTag:hover{transform:translateY(-3px);border-color:var(--blue);color:var(--blue);box-shadow:0 10px 24px rgba(8,126,164,.12)}
+.feature:hover .icon{transform:scale(1.1)}
+
+/* accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .sr{opacity:1;transform:none}
+}
+
