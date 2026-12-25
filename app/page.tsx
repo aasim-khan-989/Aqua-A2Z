@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Building2, Droplets, Filter, Settings2, ShieldCheck, Store, Truck, Wrench, Package } from "lucide-react";
 import CTA from "../components/CTA";
+import Catalogue from "../components/Catalogue";
 import { categories, locations } from "../data/site";
 import { useLanguage } from "../components/LanguageProvider";
 
@@ -70,6 +71,8 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <Catalogue/>
 
     <section className="section sectionPale">
       <div className="container split">
